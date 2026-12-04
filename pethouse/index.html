@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet House – A Pet Adoption Platform | Adopt, Don't Shop</title>
+  <meta name="description" content="Pet House is a pet adoption platform connecting loving Indie dogs, desi cats, and domestic companions with responsible adopters. Adopt, don't shop.">
+
+  <!-- Free Google Fonts: Fredoka (headings) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#pets">Skip to available pets</a>
+
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand" aria-label="PetHouse Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor">
+            <circle cx="9" cy="11" r="3"/>
+            <circle cx="16" cy="7.5" r="3"/>
+            <circle cx="23" cy="11" r="3"/>
+            <path d="M16 13.5c-4.8 0-8.5 3.6-8.5 7.5 0 2.6 2 4.5 4.6 4.5 1.5 0 2.7-.6 3.9-.6s2.4.6 3.9.6c2.6 0 4.6-1.9 4.6-4.5 0-3.9-3.7-7.5-8.5-7.5z"/>
+          </svg>
+        </span>
+        <span class="brand-text">Pet<span class="brand-accent">House</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#quiz">Find Match</a>
+        <a href="#swipe-match">Swipe Deck</a>
+        <a href="#pets">Meet Pets</a>
+        <a href="#life-with-me">Life With Me</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#adopt" class="nav-cta">Adopt Now</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-pill fav-nav-btn" id="navFavBtn" aria-expanded="false" aria-controls="favDrawer" aria-label="Open saved favourites drawer" title="Open saved favourites">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="fav-label">Favourites</span>
+          <span class="fav-count" id="navFavCount">0</span>
+        </button>
+
+        <button type="button" class="icon-pill sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Toggle optional sound effects" title="Optional sound effects (Off by default)">
+          <svg class="sound-off-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg class="sound-on-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-pill theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle light or dark theme">
+          <span class="theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </span>
+          <span class="theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="hamburger" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline poster="images/hero-poster.jpg">
+          <source src="videos/hero-pets.webm" type="video/webm">
+        </video>
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="floating-paws" aria-hidden="true">
+        <svg class="paw paw-1" viewBox="0 0 32 32" fill="currentColor"><circle cx="9" cy="11" r="3"/><circle cx="16" cy="7.5" r="3"/><circle cx="23" cy="11" r="3"/><path d="M16 13.5c-4.8 0-8.5 3.6-8.5 7.5 0 2.6 2 4.5 4.6 4.5 1.5 0 2.7-.6 3.9-.6s2.4.6 3.9.6c2.6 0 4.6-1.9 4.6-4.5 0-3.9-3.7-7.5-8.5-7.5z"/></svg>
+        <svg class="paw paw-2" viewBox="0 0 32 32" fill="currentColor"><circle cx="9" cy="11" r="3"/><circle cx="16" cy="7.5" r="3"/><circle cx="23" cy="11" r="3"/><path d="M16 13.5c-4.8 0-8.5 3.6-8.5 7.5 0 2.6 2 4.5 4.6 4.5 1.5 0 2.7-.6 3.9-.6s2.4.6 3.9.6c2.6 0 4.6-1.9 4.6-4.5 0-3.9-3.7-7.5-8.5-7.5z"/></svg>
+        <svg class="paw paw-3" viewBox="0 0 32 32" fill="currentColor"><circle cx="9" cy="11" r="3"/><circle cx="16" cy="7.5" r="3"/><circle cx="23" cy="11" r="3"/><path d="M16 13.5c-4.8 0-8.5 3.6-8.5 7.5 0 2.6 2 4.5 4.6 4.5 1.5 0 2.7-.6 3.9-.6s2.4.6 3.9.6c2.6 0 4.6-1.9 4.6-4.5 0-3.9-3.7-7.5-8.5-7.5z"/></svg>
+        <svg class="paw paw-4" viewBox="0 0 32 32" fill="currentColor"><circle cx="9" cy="11" r="3"/><circle cx="16" cy="7.5" r="3"/><circle cx="23" cy="11" r="3"/><path d="M16 13.5c-4.8 0-8.5 3.6-8.5 7.5 0 2.6 2 4.5 4.6 4.5 1.5 0 2.7-.6 3.9-.6s2.4.6 3.9.6c2.6 0 4.6-1.9 4.6-4.5 0-3.9-3.7-7.5-8.5-7.5z"/></svg>
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-badge">Pet House &bull; A Pet Adoption Platform</span>
+        <h1 class="hero-title">
+          Big Hearts, Desi Souls.<br>
+          <span class="hero-highlight">Give an Indie a Forever Couch.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Connecting rescued Indie dogs, desi cats, rabbits, domestic birds, small pets, and aquarium friends with responsible adopters—never bought, never sold.
+        </p>
+        <div class="hero-buttons">
+          <a href="#pets" class="btn btn-primary">Meet the pets</a>
+          <a href="#quiz" class="btn btn-glass">Find my match</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. STATS STRIP ==================== -->
+    <section class="stats-strip" aria-label="Sample Adoption Highlights">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <span class="stat-number" data-target="142" data-suffix="+">0</span>
+            <span class="stat-label">Indies &amp; Desi Cats Rehomed</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-number" data-target="96" data-suffix="%">0</span>
+            <span class="stat-label">Happy Family Match Score</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-number" data-target="28" data-suffix="+">0</span>
+            <span class="stat-label">Volunteer Foster Homes</span>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-number" data-target="100" data-suffix="%">0</span>
+            <span class="stat-label">Domestic &amp; Vet Checked</span>
+          </div>
+        </div>
+        <p class="sample-caption">Sample figures created for this student showcase.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FIND MY MATCH QUIZ ==================== -->
+    <section class="section quiz-section" id="quiz">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">5-Question Compatibility Finder</span>
+          <h2>Find My Match</h2>
+          <p>Answer five quick questions about your routine and home. Our matching logic scores every companion to find your top 3 best fits.</p>
+        </div>
+
+        <div class="quiz-card reveal" id="quizContainer">
+          <div class="quiz-top">
+            <span class="quiz-step-label" id="quizStepLabel">Question 1 of 5</span>
+            <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="quizProgressBar">
+              <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="quiz-body" id="quizBody"></div>
+
+          <div class="quiz-footer" id="quizFooter">
+            <button type="button" class="btn btn-ghost" id="quizPrevBtn" disabled>Back</button>
+            <button type="button" class="btn btn-primary" id="quizNextBtn" disabled>Next Question</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4B. SWIPE-STYLE PET MATCH DECK ==================== -->
+    <section class="section swipe-section" id="swipe-match">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Interactive Card Stack</span>
+          <h2>Swipe to Match</h2>
+          <p>Drag the card, tap Skip or Like, or use your keyboard Left / Right arrow keys. Every pet you like lands straight into your Favourites.</p>
+        </div>
+
+        <div class="swipe-layout reveal">
+          <div class="swipe-stage">
+            <div class="swipe-status-bar">
+              <span id="swipeProgressText">Card 1 of 24</span>
+              <span class="swipe-kbd-hint">Keys: &larr; Skip &bull; &rarr; Like</span>
+            </div>
+
+            <div class="swipe-deck" id="swipeDeck" tabindex="0" aria-label="Swipe pet match deck. Use Left arrow to skip or Right arrow to like.">
+              <!-- Active card rendered by script.js -->
+            </div>
+
+            <div class="swipe-controls" id="swipeControls">
+              <button type="button" class="swipe-action-btn swipe-skip-btn" id="swipeSkipBtn" aria-label="Skip this pet">
+                <span aria-hidden="true">&times;</span> Skip
+              </button>
+              <button type="button" class="swipe-action-btn swipe-like-btn" id="swipeLikeBtn" aria-label="Like and favourite this pet">
+                <span aria-hidden="true">&#9829;</span> Like
+              </button>
+            </div>
+          </div>
+
+          <aside class="swipe-tray" aria-label="Liked pets in this session">
+            <div class="swipe-tray-head">
+              <h3>Liked Tray (<span id="swipeTrayCount">0</span>)</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="openDrawerFromTrayBtn">Open Drawer</button>
+            </div>
+            <p class="swipe-tray-note">Pets you like here are automatically saved to your Favourites.</p>
+            <ul class="swipe-tray-list" id="swipeTrayList">
+              <li class="swipe-tray-empty">No likes yet — swipe right on a buddy!</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. AVAILABLE PETS (CATEGORIES, FILTERS, COMPARE) ==================== -->
+    <section class="section pets-section" id="pets">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">24 Domestic Companions</span>
+          <h2>Meet Our Available Pets</h2>
+          <p>Browse Indie dogs, desi cats, rabbits, domestic birds, small pets, and aquarium fish. Click any card for a 3-photo gallery, clip, and Meet &amp; Greet booking.</p>
+          <p class="legal-compliance-note">Only domestic, legally adoptable pets are listed. All profiles are fictional sample data.</p>
+        </div>
+
+        <!-- Icon-based Category Bar -->
+        <div class="category-bar reveal" id="categoryBar" role="tablist" aria-label="Filter by pet category"></div>
+
+        <!-- Advanced Filters & Sort Panel -->
+        <div class="filters-panel reveal" aria-label="Advanced pet filters">
+          <div class="filters-row-main">
+            <div class="filter-group filter-search">
+              <label for="searchInput">Search by name or tag</label>
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="search" id="searchInput" placeholder="e.g., Sheru, calm, fluffy...">
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label for="typeFilter">Category</label>
+              <select id="typeFilter">
+                <option value="all">All Categories</option>
+                <option value="Dog">Dogs</option>
+                <option value="Cat">Cats</option>
+                <option value="Rabbit">Rabbits</option>
+                <option value="Bird">Birds</option>
+                <option value="Small Pets">Small Pets</option>
+                <option value="Fish">Fish</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="ageFilter">Age Group</label>
+              <select id="ageFilter">
+                <option value="all">All Ages</option>
+                <option value="baby">Baby (&lt; 1 yr)</option>
+                <option value="young">Young (1–2 yrs)</option>
+                <option value="adult">Adult (2–6 yrs)</option>
+                <option value="senior">Senior (6+ yrs)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sizeFilter">Size</label>
+              <select id="sizeFilter">
+                <option value="all">All Sizes</option>
+                <option value="Small">Small</option>
+                <option value="Medium">Medium</option>
+                <option value="Large">Large</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="genderFilter">Gender</label>
+              <select id="genderFilter">
+                <option value="all">All Genders</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Mixed">Mixed</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="sortSelect">Sort By</label>
+              <select id="sortSelect">
+                <option value="newest">Newest Listed</option>
+                <option value="youngest">Youngest First</option>
+                <option value="longest">Longest Waiting</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filters-row-energy">
+            <div class="energy-slider-group">
+              <label for="energySlider">Max Energy Level: <strong id="energySliderLabel">Any (1–5)</strong></label>
+              <input type="range" id="energySlider" min="1" max="6" value="6" step="1">
+              <div class="energy-scale" aria-hidden="true">
+                <span>1 Calm</span><span>2</span><span>3</span><span>4</span><span>5 Active</span><span>Any</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filters-row-secondary">
+            <div class="filter-checks">
+              <label class="toggle-chip">
+                <input type="checkbox" id="kidsFilter">
+                <span>Good with kids</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="otherPetsFilter">
+                <span>Good with other pets</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="vaccinatedFilter">
+                <span>Vaccinated / Checked</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="apartmentFilter">
+                <span>Apartment-friendly</span>
+              </label>
+            </div>
+
+            <div class="filters-meta">
+              <span class="results-count" id="resultsCount" aria-live="polite">Showing 9 of 24 pets</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset Filters</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pets-grid" id="petsGrid"></div>
+
+        <div class="load-more-wrap" id="loadMoreWrap">
+          <button type="button" class="btn btn-outline btn-lg" id="loadMoreBtn">Load More Pets</button>
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">&#128062;</div>
+          <h3>No pets matched those filters</h3>
+          <p>Try widening your energy slider or clearing a filter to see all 24 domestic companions again.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Reset All Filters</button>
+        </div>
+
+        <!-- Recently Viewed Row (Priority 2 #9) -->
+        <div class="recently-viewed hidden" id="recentlyViewedSection">
+          <div class="recently-viewed-head">
+            <h3>Recently Viewed</h3>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearRecentBtn">Clear History</button>
+          </div>
+          <div class="recently-viewed-row" id="recentlyViewedRow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5C. LIFE WITH ME PREVIEW ==================== -->
+    <section class="section lwm-section" id="life-with-me">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">24-Hour Routine Simulator</span>
+          <h2>"Life With Me" Preview</h2>
+          <p>See how a typical 24-hour day with your chosen pet fits your daily schedule, living space, and family routine.</p>
+        </div>
+
+        <div class="lwm-layout reveal">
+          <form class="lwm-form" id="lwmForm" novalidate>
+            <h3>Your Daily Routine</h3>
+
+            <div class="form-field">
+              <label for="lwmPetSelect">Choose a Pet <span class="req">*</span></label>
+              <select id="lwmPetSelect" required>
+                <option value="">-- Select a pet --</option>
+              </select>
+              <span class="error-msg" id="lwmErrPet"></span>
+            </div>
+
+            <div class="form-field">
+              <div class="label-row">
+                <label for="lwmHoursAway">Hours away from home per day</label>
+                <strong id="lwmHoursLabel">4 hrs / day</strong>
+              </div>
+              <input type="range" id="lwmHoursAway" min="0" max="12" value="4" step="1" aria-label="Hours away from home per day, 0 to 12">
+              <div class="energy-scale" aria-hidden="true">
+                <span>0h</span><span>3h</span><span>6h</span><span>9h</span><span>12h</span>
+              </div>
+            </div>
+
+            <div class="lwm-grid">
+              <div class="form-field">
+                <label for="lwmHome">Home Type <span class="req">*</span></label>
+                <select id="lwmHome" required>
+                  <option value="">-- Choose --</option>
+                  <option value="flat">Flat / Apartment</option>
+                  <option value="house">Independent House</option>
+                </select>
+                <span class="error-msg" id="lwmErrHome"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="lwmGarden">Garden / Yard? <span class="req">*</span></label>
+                <select id="lwmGarden" required>
+                  <option value="">-- Choose --</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+                <span class="error-msg" id="lwmErrGarden"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="lwmKids">Kids at Home? <span class="req">*</span></label>
+                <select id="lwmKids" required>
+                  <option value="">-- Choose --</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+                <span class="error-msg" id="lwmErrKids"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="lwmActivity">Your Activity Level <span class="req">*</span></label>
+                <select id="lwmActivity" required>
+                  <option value="">-- Choose --</option>
+                  <option value="low">Low (relaxed)</option>
+                  <option value="medium">Medium (daily walks/play)</option>
+                  <option value="high">High (active outdoors)</option>
+                </select>
+                <span class="error-msg" id="lwmErrActivity"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Preview Our 24-Hour Day</button>
+          </form>
+
+          <div class="lwm-results" id="lwmResults">
+            <div class="lwm-placeholder" id="lwmPlaceholder">
+              <div class="empty-icon" aria-hidden="true">&#128338;</div>
+              <h3>Ready to Simulate a Day Together?</h3>
+              <p>Select a pet and fill out your routine on the left (or click <strong>Preview life with me</strong> on any pet card) to view your readiness score and animated 24-hour timeline.</p>
+            </div>
+
+            <div class="lwm-dashboard hidden" id="lwmDashboard">
+              <!-- Score Ring + Summary -->
+              <div class="lwm-score-header">
+                <div class="lwm-ring-wrap" role="img" id="lwmRingContainer" aria-label="Readiness score 0 out of 100">
+                  <svg class="lwm-ring-svg" viewBox="0 0 120 120" width="124" height="124">
+                    <circle class="lwm-ring-bg" cx="60" cy="60" r="52"/>
+                    <circle class="lwm-ring-fill" id="lwmRingFill" cx="60" cy="60" r="52"/>
+                  </svg>
+                  <div class="lwm-ring-text">
+                    <strong id="lwmScoreNum">0</strong>
+                    <span>/ 100</span>
+                  </div>
+                </div>
+
+                <div class="lwm-score-meta">
+                  <span class="lwm-status-pill" id="lwmStatusPill">Great Match</span>
+                  <h3 id="lwmResultTitle">A Day With Sheru</h3>
+                  <p id="lwmResultSubtitle"></p>
+                </div>
+              </div>
+
+              <!-- Animated 24-Hour Timeline -->
+              <div class="lwm-timeline-box">
+                <h4>24-Hour Routine Preview</h4>
+                <div class="lwm-timeline" id="lwmTimeline"></div>
+              </div>
+
+              <!-- Heads-up Notes -->
+              <div class="lwm-notes-box">
+                <h4>Heads-Up Notes</h4>
+                <ul class="lwm-notes-list" id="lwmNotesList"></ul>
+              </div>
+
+              <!-- Top 3 Alternative Pets -->
+              <div class="lwm-alts-box">
+                <h4>Top 3 Alternative Matches for This Routine</h4>
+                <div class="lwm-alts-grid" id="lwmAltsGrid"></div>
+              </div>
+
+              <!-- Expandable "Why this score?" -->
+              <div class="lwm-why-box">
+                <button type="button" class="btn btn-ghost btn-sm lwm-why-toggle" id="lwmWhyBtn" aria-expanded="false" aria-controls="lwmWhyPanel">
+                  Why this score?
+                </button>
+                <div class="lwm-why-panel hidden" id="lwmWhyPanel">
+                  <ul>
+                    <li><strong>Alone time (up to -35):</strong> If your hours away exceed the pet's comfort tolerance, we subtract 7 points per extra hour (max 35).</li>
+                    <li><strong>Energy match (up to -20):</strong> Low = 1, Medium = 3, High = 5. We subtract 5 points per level gap (max 20).</li>
+                    <li><strong>Space (-15 or -8):</strong> Yard-needing pets lose 15 points in a flat or 8 points in a house without a garden.</li>
+                    <li><strong>Kids at home (-15):</strong> Subtracted if kids live at home and the pet prefers an adult-only environment.</li>
+                    <li><strong>Score bands:</strong> 75+ Green &bull; 50–74 Amber &bull; Below 50 Red.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. HOW ADOPTION WORKS (4-STEP TRACKER) ==================== -->
+    <section class="section process-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Simple &amp; Caring Process</span>
+          <h2>How Adoption Works</h2>
+          <p>From filling out your first form to hearing happy paws on your floor—four warm, transparent steps.</p>
+        </div>
+
+        <ol class="steps-tracker">
+          <li class="step-item reveal">
+            <div class="step-badge">1</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
+                <line x1="8" y1="17" x2="13" y2="17"/>
+              </svg>
+            </div>
+            <h3>Apply</h3>
+            <p>Submit the quick adoption form below telling us about your home, routine, and the companion who stole your heart.</p>
+          </li>
+
+          <li class="step-item reveal">
+            <div class="step-badge">2</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="M21 21l-4.35-4.35"/>
+                <path d="M8.5 11l2 2 3.5-3.5"/>
+              </svg>
+            </div>
+            <h3>Review</h3>
+            <p>Our foster volunteers review safety basics—balcony netting for cats, daily walks for dogs, and safe indoor habitats.</p>
+          </li>
+
+          <li class="step-item reveal">
+            <div class="step-badge">3</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3>Meet</h3>
+            <p>Book a Meet &amp; Greet slot inside any pet's profile and spend unhurried playtime together with your family.</p>
+          </li>
+
+          <li class="step-item reveal">
+            <div class="step-badge">4</div>
+            <div class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+              </svg>
+            </div>
+            <h3>Welcome Home</h3>
+            <p>Sign the care pledge, collect vaccination notes, and bring your new best friend home with lifetime check-in tips.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SUCCESS STORIES ==================== -->
+    <section class="section stories-section" id="stories">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Happy Endings (Fictional Samples)</span>
+          <h2>Success Stories</h2>
+          <p>See how everyday families opened their doors—and hearts—to rescued Indies and desi cats.</p>
+        </div>
+
+        <div class="stories-grid">
+          <article class="story-card reveal">
+            <div class="story-quote-mark" aria-hidden="true">&ldquo;</div>
+            <p class="story-text">We wanted a calm companion for our 1BHK apartment. Our Indie pup learned his walk routine in four days and greets every neighbour with a gentle tail wag.</p>
+            <div class="story-footer">
+              <div class="story-avatar" aria-hidden="true">AR</div>
+              <div>
+                <strong>Aarav &amp; Maya (Sample Story)</strong>
+                <span>Adopted an Indie Dog &bull; Pune</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <div class="story-quote-mark" aria-hidden="true">&ldquo;</div>
+            <p class="story-text">People always chase fancy breeds, yet our rescued desi tabby curls beside my study desk during late-night coding and needs zero fuss.</p>
+            <div class="story-footer">
+              <div class="story-avatar story-avatar-teal" aria-hidden="true">SK</div>
+              <div>
+                <strong>Sneha K. (Sample Story)</strong>
+                <span>Adopted a Desi Tabby &bull; Bengaluru</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="story-card reveal">
+            <div class="story-quote-mark" aria-hidden="true">&ldquo;</div>
+            <p class="story-text">Adopting a senior Indie was the best decision our parents made. She loves evening terrace naps and taught our kids true kindness.</p>
+            <div class="story-footer">
+              <div class="story-avatar" aria-hidden="true">RP</div>
+              <div>
+                <strong>Rohan &amp; Family (Sample Story)</strong>
+                <span>Adopted a Senior Indie &bull; Jaipur</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. COMMUNITY CARE SUPPORT ==================== -->
+    <section class="section sponsor-section" id="sponsor">
+      <div class="container">
+        <div class="sponsor-banner reveal">
+          <div class="sponsor-info">
+            <span class="eyebrow">Can't Adopt Right Now?</span>
+            <h2>Cheer On &amp; Volunteer With Rescues</h2>
+            <p>Even if your hostel or apartment doesn't allow pets yet, you can still help our companions feel loved. Pledge your volunteer support below—zero fees or payments involved.</p>
+          </div>
+
+          <div class="sponsor-tiers">
+            <div class="sponsor-tier-card">
+              <span class="tier-badge">Volunteer Time</span>
+              <h3>Weekend Walk Buddy</h3>
+              <p class="tier-amount">1–2 hrs / week <small>(volunteer)</small></p>
+              <p class="tier-desc">Join foster volunteers for calm evening walks, socialization, and gentle leash practice.</p>
+              <button type="button" class="btn btn-outline sponsor-btn" data-tier="Weekend Walk Buddy">Pledge Support</button>
+            </div>
+
+            <div class="sponsor-tier-card sponsor-tier-featured">
+              <span class="tier-badge">Foster Care</span>
+              <h3>Temporary Foster Home</h3>
+              <p class="tier-amount">Short-term care <small>(volunteer)</small></p>
+              <p class="tier-desc">Offer a safe, quiet indoor corner while an Indie pup or desi kitten awaits their permanent family.</p>
+              <button type="button" class="btn btn-primary sponsor-btn" data-tier="Temporary Foster Home">Offer Foster Help</button>
+            </div>
+          </div>
+
+          <p class="sponsor-feedback" id="sponsorFeedback" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. ADOPTION FORM ==================== -->
+    <section class="section adopt-section" id="adopt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Responsible Pet Adoption</span>
+          <h2>Adoption Application</h2>
+          <p>Pet House connects rescued pets with caring adopters—never for sale, with no payment required. Selected pets and Meet &amp; Greet slots are remembered in your browser.</p>
+        </div>
+
+        <div class="adopt-layout reveal">
+          <aside class="adopt-aside">
+            <h3>Before You Apply</h3>
+            <ul class="checklist">
+              <li>Applicants must be 18 years or older.</li>
+              <li>All household members should agree to welcome a pet.</li>
+              <li>Cats require secured windows or netted balconies.</li>
+              <li>Only domestic, legally adoptable pets are listed here.</li>
+            </ul>
+            <div class="adopted-memory-box" id="adoptedMemoryBox">
+              <h4>Recently Adopted (Browser Memory)</h4>
+              <p id="adoptedMemoryText">No sample adoptions submitted yet in this browser.</p>
+              <button type="button" class="btn btn-ghost btn-sm hidden" id="clearAdoptedBtn">Reset Sample Adoptions</button>
+            </div>
+          </aside>
+
+          <form class="adopt-form" id="adoptForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g., Ananya Sharma" autocomplete="name" required>
+                <span class="error-msg" id="errorFullName"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="e.g., ananya@example.com" autocomplete="email" required>
+                <span class="error-msg" id="errorEmail"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="phone">10-Digit Indian Mobile <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., 9876543210" maxlength="10" inputmode="numeric" required>
+                <span class="error-msg" id="errorPhone"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="applicantAge">Your Age (18+) <span class="req">*</span></label>
+                <input type="number" id="applicantAge" name="applicantAge" placeholder="e.g., 21" min="18" max="110" required>
+                <span class="error-msg" id="errorAge"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="city">City <span class="req">*</span></label>
+                <input type="text" id="city" name="city" placeholder="e.g., Pune, Bengaluru, Delhi" required>
+                <span class="error-msg" id="errorCity"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="petSelect">Select a Pet <span class="req">*</span></label>
+                <select id="petSelect" name="petSelect" required>
+                  <option value="">-- Choose an available companion --</option>
+                </select>
+                <span class="error-msg" id="errorPet"></span>
+              </div>
+            </div>
+
+            <div class="form-field form-field-full">
+              <div class="label-row">
+                <label for="reason">Why do you want to adopt this pet? <span class="req">*</span></label>
+                <span class="char-counter" id="reasonCounter">0 / 15 min chars</span>
+              </div>
+              <textarea id="reason" name="reason" rows="4" placeholder="Tell us about your home, daily schedule, and how you will care for your new companion (at least 15 characters)..."></textarea>
+              <span class="error-msg" id="errorReason"></span>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label class="checkbox-field">
+                <input type="checkbox" id="agreeCheck" name="agreeCheck">
+                <span>I confirm I am 18+ and promise to provide a safe, loving, cruelty-free home (never abandon or tie up outdoors).</span>
+              </label>
+              <span class="error-msg" id="errorAgree"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Submit Adoption Application</button>
+
+            <div class="form-success hidden" id="formSuccess" role="status" aria-live="polite">
+              <div class="success-head">
+                <div class="success-icon" aria-hidden="true">&#127881;</div>
+                <div>
+                  <h3 id="successTitle">Application Received!</h3>
+                  <p id="successMessage"></p>
+                </div>
+              </div>
+
+              <!-- Printable Certificate Card (Priority 3 #12) -->
+              <div class="certificate-card" id="certificateCard">
+                <div class="certificate-badge">PetHouse &bull; ShadowCode 2026 Sample Certificate</div>
+                <h4>Adoption Request Certificate</h4>
+                <p id="certDetails"></p>
+                <div class="certificate-meta">
+                  <span id="certRefId"></span>
+                  <span id="certDate"></span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm no-print" id="printCertBtn">Print Certificate</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
+              <circle cx="9" cy="11" r="3"/><circle cx="16" cy="7.5" r="3"/><circle cx="23" cy="11" r="3"/>
+              <path d="M16 13.5c-4.8 0-8.5 3.6-8.5 7.5 0 2.6 2 4.5 4.6 4.5 1.5 0 2.7-.6 3.9-.6s2.4.6 3.9.6c2.6 0 4.6-1.9 4.6-4.5 0-3.9-3.7-7.5-8.5-7.5z"/>
+            </svg>
+          </span>
+          <span class="brand-text">Pet<span class="brand-accent">House</span></span>
+        </a>
+        <p class="footer-tagline">Pet House – A Pet Adoption Platform. Adopt, don't shop. Connecting domestic pets with responsible adopters, never bought or sold.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#quiz">Find Match</a>
+        <a href="#swipe-match">Swipe Deck</a>
+        <a href="#pets">Available Pets</a>
+        <a href="#life-with-me">Life With Me</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#adopt">Adopt Form</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Built for ShadowCode 2026 &bull; Pure HTML, CSS &amp; Vanilla JS</p>
+      <p class="footer-honesty">Sample pets for a student project. Only domestic, legally adoptable pets are listed; all names, stories, and stats are fictional.</p>
+      <p class="footer-credits"><strong>Credits:</strong> Photos &amp; videos from Wikimedia Commons (CC0 / CC BY / CC BY-SA contributors including Solise, Alexey Komarov, Sarbjit Bahga, Vengolis, Chinmayee Mishra, Achat1999, Lance 94, AlexVaisanen, georgeybuckley, Padaguan, Heba Aisha, Eva Rinaldi, Nippyfish, Holger Krisp, Giles Laurent, Sage Ross, Jaydanp, and Cl&eacute;ment Bucco-Lechat) &amp; Pexels (Photo #16846707).</p>
+    </div>
+  </footer>
+
+  <!-- ==================== PET PROFILE POPUP MODAL (GALLERY + VIDEO + MEET & GREET) ==================== -->
+  <div class="modal-backdrop hidden" id="petModal" role="dialog" aria-modal="true" aria-labelledby="modalPetName">
+    <div class="modal-card glass-panel" id="modalCard">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close pet profile">&times;</button>
+
+      <div class="modal-media">
+        <div class="gallery-carousel" id="galleryCarousel">
+          <img id="modalImage" src="" alt="" onerror="this.onerror=null; this.src='images/hero-poster.jpg';">
+          <button type="button" class="gallery-arrow gallery-prev" id="galleryPrevBtn" aria-label="Previous photo">&lsaquo;</button>
+          <button type="button" class="gallery-arrow gallery-next" id="galleryNextBtn" aria-label="Next photo">&rsaquo;</button>
+          <span class="gallery-counter" id="galleryCounter">1 / 3</span>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs" aria-label="Photo thumbnails"></div>
+
+        <div class="modal-video-wrap" id="modalVideoWrap"></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-header-row">
+          <div>
+            <span class="modal-type-badge" id="modalTypeBadge"></span>
+            <h2 id="modalPetName"></h2>
+            <p class="modal-breed" id="modalBreed"></p>
+          </div>
+          <div class="modal-icon-actions">
+            <button type="button" class="icon-circle-btn" id="modalShareBtn" aria-label="Copy pet summary to share" title="Share pet summary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </button>
+            <button type="button" class="heart-btn modal-heart" id="modalFavBtn" aria-label="Save pet to favourites" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="share-feedback" id="shareFeedback" aria-live="polite"></p>
+
+        <div class="modal-tags" id="modalTags"></div>
+
+        <div class="modal-story-box">
+          <h3>Rescue Story</h3>
+          <p id="modalStory"></p>
+        </div>
+
+        <div class="meet-greet-box">
+          <h3>Book a Meet &amp; Greet (Next 7 Days)</h3>
+          <form id="meetGreetForm" class="meet-greet-form" novalidate>
+            <div class="meet-greet-fields">
+              <div class="form-field">
+                <label for="meetDate">Date</label>
+                <select id="meetDate" required></select>
+              </div>
+              <div class="form-field">
+                <label for="meetSlot">Time Slot</label>
+                <select id="meetSlot" required>
+                  <option value="">-- Select slot --</option>
+                  <option value="Morning (10:00 AM - 12:00 PM)">Morning (10:00 AM)</option>
+                  <option value="Evening (5:00 PM - 7:00 PM)">Evening (5:00 PM)</option>
+                </select>
+              </div>
+            </div>
+            <span class="error-msg" id="meetError"></span>
+            <button type="submit" class="btn btn-outline btn-sm">Confirm Meet &amp; Greet</button>
+          </form>
+          <div class="meet-confirm-card hidden" id="meetConfirmCard">
+            <strong>Meet &amp; Greet Reserved (Sample)</strong>
+            <p id="meetConfirmText"></p>
+            <button type="button" class="btn btn-ghost btn-sm" id="meetCancelBtn">Change Slot</button>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-split">
+          <button type="button" class="btn btn-outline btn-lg" id="modalLifeBtn">Preview life with me</button>
+          <button type="button" class="btn btn-primary btn-lg" id="modalAdoptBtn">Adopt This Pet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FAVOURITES SIDE DRAWER (Priority 1 #5) ==================== -->
+  <div class="drawer-backdrop hidden" id="favDrawerBackdrop">
+    <aside class="fav-drawer glass-panel" id="favDrawer" role="dialog" aria-modal="true" aria-labelledby="favDrawerTitle">
+      <div class="drawer-header">
+        <h2 id="favDrawerTitle">Your Favourites (<span id="drawerFavCount">0</span>)</h2>
+        <button type="button" class="modal-close drawer-close" id="favDrawerCloseBtn" aria-label="Close favourites drawer">&times;</button>
+      </div>
+      <div class="drawer-body" id="favDrawerList"></div>
+    </aside>
+  </div>
+
+  <!-- ==================== COMPARE FLOATING BAR & SLIDE-UP PANEL (Priority 1 #3) ==================== -->
+  <div class="compare-bar hidden" id="compareBar">
+    <div class="container compare-bar-inner">
+      <span id="compareBarText">0 of 3 pets selected to compare</span>
+      <div class="compare-bar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="compareClearBtn">Clear</button>
+        <button type="button" class="btn btn-primary btn-sm" id="compareOpenBtn">Compare Side-by-Side</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-backdrop hidden" id="compareBackdrop">
+    <div class="compare-panel glass-panel" id="comparePanel" role="dialog" aria-modal="true" aria-labelledby="comparePanelTitle">
+      <div class="drawer-header">
+        <h2 id="comparePanelTitle">Side-by-Side Pet Comparison</h2>
+        <button type="button" class="modal-close drawer-close" id="compareCloseBtn" aria-label="Close comparison panel">&times;</button>
+      </div>
+      <p class="compare-legend">Highlighted cells show the easiest or most compatible option in each row.</p>
+      <div class="compare-table-wrap" id="compareTableWrap"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ASK PETBOT CORNER BUBBLE (Priority 2 #8) ==================== -->
+  <div class="petbot-widget">
+    <div class="petbot-window glass-panel hidden" id="petbotWindow" role="dialog" aria-modal="false" aria-labelledby="petbotTitle">
+      <div class="petbot-header">
+        <div>
+          <h3 id="petbotTitle">Ask PetBot</h3>
+          <span class="petbot-disclaimer">Simple Rule-Based Demo Bot (Not AI)</span>
+        </div>
+        <button type="button" class="petbot-close" id="petbotCloseBtn" aria-label="Close PetBot">&times;</button>
+      </div>
+      <div class="petbot-messages" id="petbotMessages" aria-live="polite"></div>
+      <div class="petbot-chips" id="petbotChips">
+        <button type="button" class="chip-btn" data-bot-q="What health checks and care do pets need?">Health &amp; care</button>
+        <button type="button" class="chip-btn" data-bot-q="Which pets suit apartments?">Apartment pets</button>
+        <button type="button" class="chip-btn" data-bot-q="How does vaccination and adoption work?">Vaccination &amp; process</button>
+      </div>
+      <form class="petbot-form" id="petbotForm">
+        <input type="text" id="petbotInput" placeholder="Ask about health, apartments, dogs, cats..." aria-label="Message PetBot">
+        <button type="submit" class="btn btn-primary btn-sm">Ask</button>
+      </form>
+    </div>
+
+    <button type="button" class="petbot-fab" id="petbotToggle" aria-expanded="false" aria-controls="petbotWindow">
+      <span aria-hidden="true">&#128172;</span> Ask PetBot
+    </button>
+  </div>
+
+  <!-- Confetti Layer & Cursor Paw Trail Layer -->
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <div class="paw-trail-layer" id="pawTrailLayer" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="lifewithme.js"></script>
+</body>
+</html>
